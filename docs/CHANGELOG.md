@@ -5,6 +5,7 @@
 ## [Unreleased]
 
 ### Added
+- GitHub Actions 於 push 與 pull request 自動執行 Unit 與 Integration 測試
 - 獨立暫存 SQLite 的整合測試、Playwright 綠界付款 E2E、付款成功截圖與由 OpenAPI 產生的 Postman Collection
 - `test:unit`、`test:integration`、`test:e2e`、`postman` 指令
 - Shipping 運費模組、運費試算 API、訂單運費欄位及涵蓋門檻與附加費的單元測試

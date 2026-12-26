@@ -24,6 +24,8 @@ npx vitest run
 | `npm run test:e2e` | Playwright 連接**已啟動**的 `http://localhost:3001`，完成綠界測試付款 |
 | `npm run postman` | 先重生 `openapi.json`，再產生 `postman_collection.json` |
 
+GitHub Actions 設定於 `.github/workflows/test.yml`。每次 push 與 pull request 會在 Node.js 22 環境執行 `npm ci`，再分別執行 Unit Test 與 Integration Test；不啟動網站或執行 E2E。
+
 Vitest 測試在載入 `app` 前，各自建立暫存 SQLite（`DATABASE_PATH`）；測後關閉並刪除。測試不開啟專案原有的 `database.sqlite`。整合測試驗證資料、運費、總額、庫存、購物車清空及資料庫交易回滾。
 
 E2E 不啟動伺服器，需先由既有程序提供網站。它會登入測試管理員，建立真實測試訂單並扣除該站庫存，再到綠界測試環境操作網路 ATM／台灣土地銀行。通過後將截圖存於 `docs/screenshots/payment-success.png`。測試失敗時的 trace 位於 `test-results/`。
